@@ -825,7 +825,7 @@
   "fallback": "assets/clubs/espn-397-fallback.png"
  },
  "espn-132350": {
-  "checkedAt": 1795734519.453224,
+  "checkedAt": 1795993717.805248,
   "wiki": "Berkhamsted Town F.C.",
   "logo": null
  },
@@ -1119,7 +1119,7 @@
   "wiki": null
  },
  "espn-21717": {
-  "checkedAt": 1795734519.453224,
+  "checkedAt": 1795993717.805248,
   "wiki": null
  },
  "espn-133832": {
@@ -1198,7 +1198,7 @@
   "fallback": "assets/clubs/espn-98-fallback.png"
  },
  "espn-21722": {
-  "checkedAt": 1795734519.453224,
+  "checkedAt": 1795993717.805248,
   "wiki": null
  },
  "espn-4515": {
@@ -1236,7 +1236,7 @@
   "logo": "assets/clubs/espn-18342.svg"
  },
  "espn-5424": {
-  "checkedAt": 1795734519.453224,
+  "checkedAt": 1795993717.805248,
   "wiki": null
  },
  "espn-6856": {
@@ -1250,7 +1250,7 @@
   "fallback": "assets/clubs/espn-3788-fallback.png"
  },
  "espn-133844": {
-  "checkedAt": 1795734519.453224,
+  "checkedAt": 1795993717.805248,
   "wiki": null
  },
  "espn-133845": {
@@ -1259,7 +1259,7 @@
   "logo": "assets/clubs/espn-133845.svg"
  },
  "espn-131474": {
-  "checkedAt": 1795734519.453224,
+  "checkedAt": 1795993717.805248,
   "wiki": null
  },
  "espn-3835": {
@@ -1378,7 +1378,7 @@
   "logo": "assets/clubs/espn-9705.svg"
  },
  "espn-6631": {
-  "checkedAt": 1795734519.453224,
+  "checkedAt": 1795993717.805248,
   "wiki": null
  },
  "espn-19233": {
@@ -1407,7 +1407,7 @@
   "fallback": "assets/clubs/espn-138-fallback.png"
  },
  "espn-20776": {
-  "checkedAt": 1795734519.453224,
+  "checkedAt": 1795993717.805248,
   "wiki": "CD Anaitasuna",
   "logo": null
  },
@@ -1437,7 +1437,7 @@
   "logo": "assets/clubs/espn-133837.png"
  },
  "espn-5535": {
-  "checkedAt": 1795734519.453224,
+  "checkedAt": 1795993717.805248,
   "wiki": null
  },
  "espn-5421": {
@@ -1446,7 +1446,7 @@
   "logo": "assets/clubs/espn-5421.svg"
  },
  "espn-11487": {
-  "checkedAt": 1795216125.6241899,
+  "checkedAt": 1795993717.805248,
   "wiki": null,
   "fallback": "assets/clubs/espn-11487-fallback.png"
  },
@@ -1461,7 +1461,7 @@
   "logo": "assets/clubs/espn-84.svg"
  },
  "espn-245": {
-  "checkedAt": 1795216125.6241899,
+  "checkedAt": 1795993717.805248,
   "wiki": null,
   "fallback": "assets/clubs/espn-245-fallback.png"
  },
@@ -1479,5 +1479,20 @@
   "checkedAt": 1795734519.453224,
   "wiki": "ES Troyes AC",
   "logo": "assets/clubs/espn-170.svg"
+ },
+ "espn-435": {
+  "checkedAt": 1795993717.805248,
+  "wiki": "Olympiacos F.C.",
+  "logo": "assets/clubs/espn-435.svg"
+ },
+ "espn-11706": {
+  "checkedAt": 1795993717.805248,
+  "wiki": "FC Viktoria Plzeň",
+  "logo": "assets/clubs/espn-11706.svg"
+ },
+ "espn-7853": {
+  "checkedAt": 1795993717.805248,
+  "wiki": "Aarhus Gymnastikforening",
+  "logo": "assets/clubs/espn-7853.svg"
  }
 }
