@@ -825,8 +825,8 @@
   "fallback": "assets/clubs/espn-397-fallback.png"
  },
  "espn-132350": {
-  "checkedAt": 1796339318.402905,
-  "wiki": null,
+  "checkedAt": 1796512121.3501718,
+  "wiki": "Berkhamsted Town F.C.",
   "logo": null
  },
  "espn-346": {
@@ -1115,11 +1115,12 @@
   "fallback": "assets/clubs/espn-6832-fallback.png"
  },
  "espn-9449": {
-  "checkedAt": 1796339318.402905,
-  "wiki": null
+  "checkedAt": 1796512121.3501718,
+  "wiki": "Antequera CF",
+  "logo": "assets/clubs/espn-9449.svg"
  },
  "espn-21717": {
-  "checkedAt": 1796339318.402905,
+  "checkedAt": 1796512121.3501718,
   "wiki": null
  },
  "espn-133832": {
@@ -1236,7 +1237,7 @@
   "logo": "assets/clubs/espn-18342.svg"
  },
  "espn-5424": {
-  "checkedAt": 1796339318.402905,
+  "checkedAt": 1796512121.3501718,
   "wiki": null
  },
  "espn-6856": {
@@ -1496,15 +1497,17 @@
   "logo": "assets/clubs/espn-7853.svg"
  },
  "espn-21290": {
-  "checkedAt": 1796339318.402905,
-  "wiki": null
+  "checkedAt": 1796512121.3501718,
+  "wiki": "CE Europa",
+  "logo": "assets/clubs/espn-21290.svg"
  },
  "espn-5464": {
-  "checkedAt": 1796339318.402905,
+  "checkedAt": 1796512121.3501718,
   "wiki": null
  },
  "espn-131470": {
-  "checkedAt": 1796339318.402905,
-  "wiki": null
+  "checkedAt": 1796512121.3501718,
+  "wiki": "Reus FC Reddis",
+  "logo": "assets/clubs/espn-131470.svg"
  }
 }
