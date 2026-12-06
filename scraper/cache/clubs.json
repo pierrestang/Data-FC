@@ -1120,7 +1120,7 @@
   "logo": "assets/clubs/espn-9449.svg"
  },
  "espn-21717": {
-  "checkedAt": 1796512121.3501718,
+  "checkedAt": 1796598524.545055,
   "wiki": null
  },
  "espn-133832": {
@@ -1237,7 +1237,7 @@
   "logo": "assets/clubs/espn-18342.svg"
  },
  "espn-5424": {
-  "checkedAt": 1796512121.3501718,
+  "checkedAt": 1796598524.545055,
   "wiki": null
  },
  "espn-6856": {
@@ -1462,7 +1462,7 @@
   "logo": "assets/clubs/espn-84.svg"
  },
  "espn-245": {
-  "checkedAt": 1795993717.805248,
+  "checkedAt": 1796598524.545055,
   "wiki": null,
   "fallback": "assets/clubs/espn-245-fallback.png"
  },
@@ -1502,12 +1502,22 @@
   "logo": "assets/clubs/espn-21290.svg"
  },
  "espn-5464": {
-  "checkedAt": 1796512121.3501718,
+  "checkedAt": 1796598524.545055,
   "wiki": null
  },
  "espn-131470": {
   "checkedAt": 1796512121.3501718,
   "wiki": "Reus FC Reddis",
   "logo": "assets/clubs/espn-131470.svg"
+ },
+ "espn-642": {
+  "checkedAt": 1796598524.545055,
+  "wiki": null,
+  "fallback": "assets/clubs/espn-642-fallback.png"
+ },
+ "espn-285": {
+  "checkedAt": 1796598524.545055,
+  "wiki": "Stevenage F.C.",
+  "logo": "assets/clubs/espn-285.svg"
  }
 }
