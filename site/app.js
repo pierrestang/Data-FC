@@ -309,7 +309,7 @@ function renderStatus() {
   const d = state.data;
   const t = new Date(d.updatedAt);
   const hours = (Date.now() - t) / 36e5;
-  // « 22:30 » aujourd'hui, « hier 00:00 », sinon « 8 nov. 00:00 ».
+  // « 22:30 » aujourd'hui, « hier 06:00 », sinon « 8 nov. 06:00 ».
   const time = fmtTime.format(t);
   const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
   const diff = Math.round((day(new Date()) - day(t)) / 864e5);
@@ -317,7 +317,7 @@ function renderStatus() {
   const el = $("#updated");
   el.innerHTML = `Mise à jour : <time datetime="${esc(d.updatedAt)}">${esc(when)}</time>`;
   el.title = `Dernière mise à jour : ${fmtDate.format(t)} · source ${d.source?.name || ""}`;
-  el.classList.toggle("stale", hours > 26); // la mise à jour de minuit a sauté
+  el.classList.toggle("stale", hours > 26); // la mise à jour de 6 h a sauté
   $("#season").textContent = `Saison ${d.season.replace("-", "–")}`;
   $("#demo-notice").hidden = !d.demo;
   renderSourceLinks();

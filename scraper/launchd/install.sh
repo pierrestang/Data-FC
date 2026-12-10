@@ -8,4 +8,4 @@ if [ "$1" = "--remove" ]; then rm -f "$DEST"; echo "Tâche retirée."; exit 0; f
 mkdir -p "$ROOT/logs" "$HOME/Library/LaunchAgents"
 sed "s#__ROOT__#$ROOT#g" "$ROOT/scraper/launchd/com.datafc.update.plist" > "$DEST"
 launchctl bootstrap "gui/$(id -u)" "$DEST"
-echo "Tâche installée : $DEST (tous les jours à 00:00)"
+echo "Tâche installée : $DEST (tous les jours à 06:00)"

@@ -9,9 +9,9 @@
     <string>__ROOT__/scraper/nightly.sh</string>
   </array>
   <key>WorkingDirectory</key><string>__ROOT__</string>
-  <!-- Chaque nuit à 00:00 (heure locale). Si le Mac dort, launchd lance la tâche au réveil. -->
+  <!-- Chaque matin à 06:00 (heure locale) : les stats ESPN des matchs du soir sont alors à jour. Si le Mac dort, launchd lance la tâche au réveil. -->
   <key>StartCalendarInterval</key>
-  <dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>0</integer></dict>
+  <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
   <key>StandardOutPath</key><string>__ROOT__/logs/launchd.out.log</string>
   <key>StandardErrorPath</key><string>__ROOT__/logs/launchd.err.log</string>
 </dict>

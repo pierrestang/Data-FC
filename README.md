@@ -15,7 +15,7 @@ python3 -m http.server 8090 -d site        # puis http://127.0.0.1:8090
 python3 scraper/update.py                  # mise à jour : FBref si accessible, sinon ESPN
 python3 scraper/update.py --html page.html # import d'une page FBref enregistrée depuis le navigateur
 python3 scraper/make_demo_fixture.py && python3 scraper/update.py --html scraper/fixtures/demo_big5.html --demo
-scraper/launchd/install.sh                 # tâche nocturne à 00:00 (--remove pour la retirer)
+scraper/launchd/install.sh                 # tâche quotidienne à 06:00 (--remove pour la retirer)
 scraper/nightly.sh                         # ce que lance la tâche : mise à jour puis commit + push si les données ont changé
 ```
 
@@ -27,7 +27,7 @@ scraper/sources/fbref.py     lecture de la page FBref Big 5 (réseau ou fichier 
 scraper/sources/espn.py      API publiques ESPN (source automatique actuelle, 8 compétitions)
 scraper/common.py            HTTP avec relances, codes pays → drapeaux
 scraper/make_demo_fixture.py page factice au balisage FBref, chiffres inventés
-scraper/launchd/             tâche launchd (minuit, heure locale) + script d'installation
+scraper/launchd/             tâche launchd (06:00, heure locale) + script d'installation
 scraper/nightly.sh           mise à jour + publication (commit et push de site/data et scraper/cache)
 .github/workflows/pages.yml  déploie site/ sur GitHub Pages à chaque push touchant site/
 scraper/cache/               clubs → logos, fiches joueurs ESPN (nationalité, poste, âge ; 30 jours)
@@ -125,6 +125,6 @@ et lancer `python3 scraper/update.py --html <fichier>`.
   « Passes » ou « Total » = tri par le total ; sur « / match » = tri par le ratio. La colonne triée
   est surlignée. Tri par ratio : joueurs ayant joué au moins 40 % des matchs du plus assidu.
 - `launchd` sur le Mac (gratuit, natif) plutôt qu'un cron cloud : les IP de serveurs (GitHub Actions…)
-  sont encore plus bloquées par FBref. Si le Mac dort à minuit, la tâche part au réveil.
+  sont encore plus bloquées par FBref. Si le Mac dort à 6 h, la tâche part au réveil. Horaire 6 h et non minuit : ESPN met à jour les stats des matchs du soir (fin vers 23 h) avec du retard.
 - Publication : le Mac collecte, GitHub ne fait qu'héberger. Après la mise à jour, `nightly.sh`
   commite et pousse les données si elles ont changé ; le push redéploie GitHub Pages.
