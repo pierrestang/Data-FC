@@ -118,7 +118,10 @@ function inScope(p, S) {
   return {
     ...p, matches: sum("matches"), goals: sum("goals"), assists: sum("assists"),
     minutes: rows.every((r) => r.minutes != null) ? sum("minutes") : null,
-    clubs: [...new Set(byWeight.map((r) => r.club).filter(Boolean))],
+    // En sélection, la colonne Club montre le club du joueur (le pays est déjà dans la colonne Pays).
+    clubs: rows.every((r) => C[r.comp]?.type === "national")
+      ? (p.club ? [p.club] : [])
+      : [...new Set(byWeight.map((r) => r.club).filter(Boolean))],
   };
 }
 

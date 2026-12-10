@@ -24,6 +24,7 @@ import sys
 import tempfile
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -126,9 +127,24 @@ def ensure_flags(codes):
 # --------------------------------------------------------------------------- #
 # Logos de clubs : club → article Wikipedia → image de l'infobox (SVG)
 # --------------------------------------------------------------------------- #
+class WikidataLimited(Exception):
+    """Wikidata limite le débit : on garde les logos ESPN et on réessaie plus tard."""
+
+
+def _wikidata(url, **kw):
+    # Pas d'attente sur 429 : quand Wikidata bride (parfois 1 requête / min), attendre coûterait
+    # une minute par club. Les logos ESPN servent en attendant ; nouvel essai sous 7 jours.
+    try:
+        return http_get(url, retries=0, **kw)
+    except urllib.error.HTTPError as e:
+        if e.code in (429, 503):
+            raise WikidataLimited("HTTP %d" % e.code) from e
+        raise
+
+
 def _sparql(query):
     url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": query})
-    return json.loads(http_get(url, accept="application/sparql-results+json"))["results"]["bindings"]
+    return json.loads(_wikidata(url, accept="application/sparql-results+json"))["results"]["bindings"]
 
 
 def _title(article_url):
@@ -179,18 +195,26 @@ def _search_clubs(clubs):
     candidates = {}
     for k, c in clubs.items():
         try:
-            res = json.loads(http_get("https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({
+            res = json.loads(_wikidata("https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({
                 "action": "wbsearchentities", "search": c["name"].replace("/", " "), "language": "en",
                 "type": "item", "limit": 7, "format": "json"})))
             candidates[k] = [x["id"] for x in res.get("search", [])]
+        except WikidataLimited:
+            log.warning("Wikidata limite le débit : recherche arrêtée, logos ESPN pour les %d club(s) restants",
+                        len(clubs) - len(candidates))
+            break
         except Exception as e:  # noqa: BLE001
             log.warning("recherche Wikidata %s : %s", c["name"], e)
         time.sleep(0.3)
     qids = sorted({q for v in candidates.values() for q in v})
     if not qids:
         return {}
-    rows = _sparql("SELECT ?c ?a WHERE { VALUES ?c {%s} ?c wdt:P31/wdt:P279* wd:Q476028 . ?a schema:about ?c ; "
-                   "schema:isPartOf <https://en.wikipedia.org/> . }" % " ".join("wd:" + q for q in qids))
+    try:
+        rows = _sparql("SELECT ?c ?a WHERE { VALUES ?c {%s} ?c wdt:P31/wdt:P279* wd:Q476028 . ?a schema:about ?c ; "
+                       "schema:isPartOf <https://en.wikipedia.org/> . }" % " ".join("wd:" + q for q in qids))
+    except WikidataLimited:
+        log.warning("Wikidata limite le débit : logos ESPN utilisés pour ces clubs")
+        return {}
     article = {r["c"]["value"].rsplit("/", 1)[1]: _title(r["a"]["value"]) for r in rows}
     out = {}
     for k, qs in candidates.items():
@@ -290,7 +314,7 @@ def finalize(ds, with_assets):
         pl["big5"] = any(COMPETITIONS[x["comp"]]["type"] == "league" or
                          (ds["clubs"].get(x["club"]) or {}).get("league") for x in b)
         out.append(pl)
-    used = {x["club"] for p in out for x in p["breakdown"]}
+    used = {x["club"] for p in out for x in p["breakdown"]} | {p["club"] for p in out if p.get("club")}
     clubs = {k: v for k, v in ds["clubs"].items() if k in used}
     ds["clubs"] = clubs
     nat_teams = {k: v for k, v in clubs.items() if v.get("national")}

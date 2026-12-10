@@ -158,7 +158,9 @@ def load(cache_path):
 
     # Fiches joueurs (nationalité, poste, âge), en cache ; les manquantes sont récupérées en parallèle.
     cache, now = _read(cache_path), time.time()
-    stale = [aid for aid in players if now - cache.get(aid, {}).get("fetchedAt", 0) > CACHE_TTL]
+    # Le club actuel sert aux joueurs de sélection : fiche à refaire si elle date d'avant son ajout.
+    stale = [aid for aid in players if now - cache.get(aid, {}).get("fetchedAt", 0) > CACHE_TTL
+             or (players[aid]["nat_team"] and "club" not in cache[aid])]
 
     def fiche(aid):
         try:
@@ -167,8 +169,10 @@ def load(cache_path):
             log.warning("fiche ESPN %s (%s) : %s", aid, players[aid]["name"], e)
             return aid, None
         cc = d.get("citizenshipCountry") or {}
+        t = d.get("team") or {}
+        club = {"id": t["id"], "name": t.get("displayName"), "logo": _logo(t)} if t.get("id") else None
         return aid, {"fetchedAt": now, "nation": cc.get("abbreviation"), "nationName": d.get("citizenship"),
-                     "position": (d.get("position") or {}).get("name"), "age": d.get("age")}
+                     "position": (d.get("position") or {}).get("name"), "age": d.get("age"), "club": club}
 
     fetched = 0
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -183,9 +187,15 @@ def load(cache_path):
         if nat and nat not in NATIONS:
             log.warning("code pays inconnu %s (%s)", nat, pl["name"])
         rows = [dict(r, comp=k) for k, r in pl["rows"].items() if r["matches"] > 0]
+        # Club actuel : celui des compétitions de clubs, sinon celui de la fiche ESPN
+        # (affiché à la place de la sélection dans les classements de sélections).
+        fc = c.get("club") or {}
+        club_id = pl["team"] or (fc.get("id") if fc.get("id") != pl["nat_team"] else None)
+        if club_id and "espn-" + club_id not in clubs:
+            clubs["espn-" + club_id] = {"name": fc.get("name"), "league": None, "fallbackLogo": fc.get("logo")}
         out.append({"id": "espn-" + aid, "name": pl["name"], "nation": nat, "nationName": c.get("nationName"),
                     "flagCode": NATIONS.get(nat), "position": position_fr(c.get("position")), "age": c.get("age"),
-                    "breakdown": rows})
+                    "club": "espn-" + club_id if club_id else None, "breakdown": rows})
     if fetched:
         log.info("%d fiche(s) joueur ESPN récupérée(s)", fetched)
         os.makedirs(os.path.dirname(cache_path), exist_ok=True)
