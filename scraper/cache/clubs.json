@@ -1120,7 +1120,7 @@
   "logo": "assets/clubs/espn-9449.svg"
  },
  "espn-21717": {
-  "checkedAt": 1796857813.679043,
+  "checkedAt": 1796898635.9502652,
   "wiki": null
  },
  "espn-133832": {
@@ -1237,7 +1237,7 @@
   "logo": "assets/clubs/espn-18342.svg"
  },
  "espn-5424": {
-  "checkedAt": 1796857813.679043,
+  "checkedAt": 1796898635.9502652,
   "wiki": null
  },
  "espn-6856": {
@@ -1502,7 +1502,7 @@
   "logo": "assets/clubs/espn-21290.svg"
  },
  "espn-5464": {
-  "checkedAt": 1796857813.679043,
+  "checkedAt": 1796898635.9502652,
   "wiki": null
  },
  "espn-131470": {
@@ -1529,5 +1529,15 @@
   "checkedAt": 1796857813.679043,
   "wiki": null,
   "fallback": "assets/clubs/espn-2588-fallback.png"
+ },
+ "espn-2029": {
+  "checkedAt": 1796898635.9502652,
+  "wiki": "SE Palmeiras",
+  "logo": "assets/clubs/espn-2029.svg"
+ },
+ "espn-223": {
+  "checkedAt": 1796898635.9502652,
+  "wiki": null,
+  "fallback": "assets/clubs/espn-223-fallback.png"
  }
 }
